@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Shitu ♡</title>
+<style>
+:root{
+  --pink:#ff8fb3;--rose:#ff5f8f;--cream:#fff8f2;--ink:#4b3040;
+  --glass:rgba(255,255,255,.72);--shadow:0 20px 60px rgba(122,65,91,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#fff1f6}
+body{overflow-x:hidden}
+.page{
+  min-height:100vh;display:none;position:relative;overflow:hidden;
+  padding:28px 20px 42px;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,.95) 0 4%,transparent 5%),
+    radial-gradient(circle at 90% 20%,rgba(255,188,210,.45) 0 12%,transparent 13%),
+    linear-gradient(135deg,#fff7fb,#ffe8f1 48%,#fff7ef);
+}
+.page.active{display:flex;align-items:center;justify-content:center;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{
+  width:min(680px,100%);padding:30px 22px;border:1px solid rgba(255,255,255,.9);
+  border-radius:32px;background:var(--glass);backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);text-align:center;position:relative;z-index:5;
+}
+h1{font-size:clamp(34px,9vw,64px);margin:10px 0 12px;letter-spacing:.5px}
+h2{font-size:clamp(28px,7vw,44px);margin:8px 0 14px}
+p{font-family:system-ui,sans-serif;line-height:1.65;font-size:16px}
+.script{font-style:italic}
+.small{opacity:.7;font-size:13px}
+button{
+  border:0;border-radius:999px;padding:14px 22px;margin:8px;
+  background:linear-gradient(135deg,#ff8fb3,#ff5f8f);color:#fff;font-weight:700;
+  box-shadow:0 10px 25px rgba(255,95,143,.25);cursor:pointer;font-size:15px;
+}
+button.secondary{background:#fff;color:var(--rose);border:1px solid #ffd0de}
+button:active{transform:scale(.96)}
+.stickers{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sticker{position:absolute;font-size:28px;filter:drop-shadow(0 5px 6px rgba(100,40,70,.12));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
+.s1{left:4%;top:12%}.s2{right:5%;top:18%;animation-delay:.5s}.s3{left:7%;bottom:15%;animation-delay:1s}
+.s4{right:7%;bottom:12%;animation-delay:1.5s}.s5{left:18%;top:5%;font-size:20px}.s6{right:20%;bottom:5%;font-size:20px}
+.dots{display:flex;justify-content:center;gap:7px;margin:18px 0}
+.dot{width:7px;height:7px;border-radius:50%;background:#ffd0de}.dot.on{background:var(--rose)}
+.progress{font:12px system-ui,sans-serif;opacity:.6;margin-bottom:8px}
+
+/* balloons */
+.balloons{height:350px;position:relative;margin:4px auto}
+.balloon{position:absolute;width:92px;height:115px;border-radius:50% 50% 46% 46%;cursor:pointer;box-shadow:inset -10px -10px 18px rgba(0,0,0,.07),0 15px 22px rgba(100,40,70,.1);animation:sway 3s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-65px;left:50%;width:1px;height:70px;background:#a77889}
+.balloon:before{content:"";position:absolute;bottom:-4px;left:44%;border:7px solid transparent;border-top-color:inherit}
+.b1{left:7%;top:55px;background:#ff9fbd;border-top-color:#ff9fbd}.b2{left:34%;top:10px;background:#c9b4ff;border-top-color:#c9b4ff;animation-delay:.4s}.b3{right:7%;top:70px;background:#ffd49b;border-top-color:#ffd49b;animation-delay:.8s}
+.balloon.popped{animation:pop .35s forwards}
+@keyframes sway{50%{transform:translateY(-8px) rotate(3deg)}}@keyframes pop{to{transform:scale(1.7);opacity:0}}
+.hint{font:13px system-ui,sans-serif;opacity:.65}
+
+/* gifts */
+.gifts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:28px 0}
+.gift{width:112px;height:100px;border-radius:18px;background:#fff;box-shadow:0 14px 30px rgba(100,40,70,.12);display:flex;align-items:center;justify-content:center;font-size:48px;cursor:pointer;transition:.25s}
+.gift:hover{transform:translateY(-5px) rotate(-2deg)}
+.reveal{min-height:48px;margin:12px auto;font-family:system-ui,sans-serif}
+
+/* cake */
+.cake-wrap{position:relative;width:290px;height:230px;margin:15px auto 8px}
+.plate{position:absolute;bottom:15px;left:20px;width:250px;height:28px;border-radius:50%;background:#f4c7d7}
+.cake{position:absolute;bottom:34px;left:45px;width:200px;height:115px;border-radius:18px 18px 25px 25px;background:linear-gradient(#ffd1df 0 32%,#fff 33% 44%,#ffc0d3 45% 100%);box-shadow:0 15px 30px rgba(100,40,70,.15)}
+.frost{position:absolute;top:3px;left:0;width:100%;height:35px;border-radius:50%;background:#fff7fa}
+.candle{position:absolute;bottom:145px;left:136px;width:18px;height:60px;border-radius:8px;background:#b99cff;cursor:pointer}
+.flame{position:absolute;left:2px;top:-28px;width:15px;height:25px;background:#ffb32e;border-radius:70% 30% 70% 30%;transform:rotate(45deg);box-shadow:0 0 22px #ffb32e;animation:flicker .35s infinite alternate}
+@keyframes flicker{to{transform:rotate(45deg) scale(1.12)}}
+.flame.out{display:none}
+.lilies{position:absolute;inset:0;pointer-events:none}
+.lily{position:absolute;font-size:52px;filter:drop-shadow(0 7px 8px rgba(100,40,70,.12))}
+.lily.a{left:-3px;top:30px}.lily.b{right:-3px;top:10px}.lily.c{right:15px;bottom:5px}
+
+/* photo */
+.photo-frame{width:min(330px,88vw);aspect-ratio:4/5;margin:20px auto;border-radius:24px;padding:10px;background:#fff;box-shadow:var(--shadow)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:18px;background:#ffe3ed}
+.photo-placeholder{display:flex;height:100%;align-items:center;justify-content:center;font:14px system-ui,sans-serif;color:#a46b82;padding:20px}
+.upload{font:13px system-ui,sans-serif;display:inline-block;margin:8px;padding:10px 14px;border:1px dashed #ff9fbd;border-radius:14px;background:#fff7fa}
+
+/* letter */
+.paper{background:#fffdf8;border-radius:8px;padding:34px 25px;text-align:left;box-shadow:0 18px 40px rgba(70,35,45,.14);transform:rotate(-.4deg);font-size:18px;line-height:1.9;min-height:380px}
+.paper .line{border-bottom:1px solid #ead7dc}
+textarea{width:100%;min-height:250px;border:0;outline:0;background:transparent;font:18px/1.9 Georgia,serif;color:var(--ink);resize:vertical}
+
+/* music */
+.music-dot{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:#fff;box-shadow:0 8px 20px rgba(100,40,70,.12);font-size:21px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+.conf{position:absolute;width:7px;height:12px;top:-20px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{top:110vh;transform:rotate(600deg)}}
+.nav{margin-top:18px}
+</style>
+</head>
+<body>
+
+<section class="page active" id="p1">
+  <div class="stickers"><span class="sticker s1">🎀</span><span class="sticker s2">🌷</span><span class="sticker s3">🐻</span><span class="sticker s4">💗</span><span class="sticker s5">✨</span><span class="sticker s6">🧸</span></div>
+  <div class="card">
+    <div class="progress">A tiny journey made just for you · 1 / 8</div>
+    <div class="music-dot" id="music1">♫</div>
+    <h1 class="script">Hey Shitu ♡</h1>
+    <p>Before the birthday wishes begin… there are a few little surprises waiting for you.</p>
+    <p class="small">Take your time. Tap everything you can find. 🌷</p>
+    <button onclick="next()">Start the little surprise ✨</button>
+    <div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <div class="stickers"><span class="sticker s1">🎀</span><span class="sticker s2">🌸</span><span class="sticker s3">🐰</span><span class="sticker s4">💞</span></div>
+  <div class="card">
+    <div class="progress">Tiny surprise · 2 / 8</div>
+    <h2>Pop the balloons 🎈</h2>
+    <p>Each one is hiding a tiny message. Tap them slowly.</p>
+    <div class="balloons">
+      <div class="balloon b1" data-msg="You make ordinary days feel a little prettier. ♡"></div>
+      <div class="balloon b2" data-msg="One tiny secret: you are very, very special. 🌷"></div>
+      <div class="balloon b3" data-msg="Okay… birthday magic is officially starting! ✨"></div>
+    </div>
+    <div class="reveal" id="balloonMsg">3 little balloons are waiting…</div>
+    <button id="balloonNext" style="display:none" onclick="next()">Next little surprise →</button>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <div class="stickers"><span class="sticker s1">🧸</span><span class="sticker s2">💌</span><span class="sticker s3">🌷</span><span class="sticker s4">✨</span></div>
+  <div class="card">
+    <div class="progress">A few tiny things · 3 / 8</div>
+    <h2>Pick a little gift 🎁</h2>
+    <p>Don't worry, there are no wrong choices.</p>
+    <div class="gifts">
+      <div class="gift" data-text="A pocketful of hugs, delivered virtually. 🤍">🎁</div>
+      <div class="gift" data-text="A reminder: you deserve beautiful days. 🌷">🎀</div>
+      <div class="gift" data-text="A tiny birthday wish: keep smiling like this. ✨">🧸</div>
+    </div>
+    <div class="reveal" id="giftMsg">Choose one… or all three. 👀</div>
+    <button id="giftNext" style="display:none" onclick="next()">I found them all →</button>
+  </div>
+</section>
+
+<section class="page" id="p4">
+  <div class="stickers"><span class="sticker s1">🌷</span><span class="sticker s2">🎂</span><span class="sticker s3">💗</span><span class="sticker s4">🦋</span></div>
+  <div class="card">
+    <div class="progress">The main birthday moment · 4 / 8</div>
+    <h2>Happy Birthday, Shitu 🎂</h2>
+    <div class="cake-wrap">
+      <div class="lilies"><span class="lily a">🌷</span><span class="lily b">🌷</span><span class="lily c">🌷</span></div>
+      <div class="plate"></div><div class="cake"><div class="frost"></div></div>
+      <div class="candle" id="candle"><div class="flame"></div></div>
+    </div>
+    <p>Tap the candle when you're ready to make a wish. 🕯️</p>
+    <button id="candleBtn">Tap to blow out the candle 🕯️</button>
+    <button id="cakeNext" style="display:none" onclick="next()">Make your wish →</button>
+  </div>
+</section>
+
+<section class="page" id="p5">
+  <div class="stickers"><span class="sticker s1">🎀</span><span class="sticker s2">💗</span><span class="sticker s3">🌸</span><span class="sticker s4">🐻</span></div>
+  <div class="card">
+    <div class="progress">A little birthday portrait · 5 / 8</div>
+    <h2>Happy Birthday, Shitu 💗</h2>
+    <div class="photo-frame">
+      <img id="photo" alt="Your birthday photo" src="photo.jpg"
+           onerror="this.style.display='none';document.getElementById('photoPlaceholder').style.display='flex'">
+      <div id="photoPlaceholder" class="photo-placeholder">Put your chosen photo in this repository as <b>photo.jpg</b> and it will appear here. 🌷</div>
+    </div>
+    <label class="upload">Optional preview on your phone:
+      <input type="file" accept="image/*" id="photoInput" hidden>
+    </label>
+    <p class="script">A little page for a very lovely person.</p>
+    <button onclick="next()">There's one more thing… →</button>
+  </div>
+</section>
+
+<section class="page" id="p6">
+  <div class="stickers"><span class="sticker s1">💌</span><span class="sticker s2">🌷</span><span class="sticker s3">✨</span><span class="sticker s4">🐰</span></div>
+  <div class="card">
+    <div class="progress">The handwritten letter · 6 / 8</div>
+    <h2>For you, in words 💌</h2>
+    <div class="paper">
+      <div class="script">Dear Shitu,</div>
+      <br>
+      <textarea id="letter" placeholder="Write your own handwritten-style letter here…"></textarea>
+      <br>
+      <div class="script">Always your idiot,</div>
+      <div class="script">♡</div>
+    </div>
+    <p class="small">You can edit this letter before sharing the website.</p>
+    <button onclick="next()">Keep reading →</button>
+  </div>
+</section>
+
+<section class="page" id="p7">
+  <div class="stickers"><span class="sticker s1">🎶</span><span class="sticker s2">🌷</span><span class="sticker s3">💗</span><span class="sticker s4">✨</span></div>
+  <div class="card">
+    <div class="progress">A soft little soundtrack · 7 / 8</div>
+    <h2>One last melody 🎶</h2>
+    <p>Tap play. This is a tiny original birthday-style melody generated right inside the page, so there is no external music file.</p>
+    <button id="playMusic">▶ Play the birthday melody</button>
+    <p id="musicText" class="small">Soft chimes are ready…</p>
+    <button onclick="next()">Final surprise →</button>
+  </div>
+</section>
+
+<section class="page" id="p8">
+  <div class="stickers"><span class="sticker s1">🎂</span><span class="sticker s2">🌷</span><span class="sticker s3">🎀</span><span class="sticker s4">💗</span><span class="sticker s5">✨</span><span class="sticker s6">🧸</span></div>
+  <div class="card">
+    <div class="progress">The end… or maybe just the beginning · 8 / 8</div>
+    <h1 class="script">Happy Birthday, Shitu! 🎂</h1>
+    <p>May this year bring you gentle mornings, pretty little moments, lots of laughter, and everything your heart is quietly wishing for.</p>
+    <p class="script" style="font-size:24px">Stay happy. Stay you. ♡</p>
+    <button onclick="confetti();document.getElementById('playMusic').click()">Celebrate again 🎉</button>
+    <div class="nav"><button class="secondary" onclick="go(1)">Start from the beginning</button></div>
+  </div>
+</section>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+let page=1, popped=0, gifts=0, audioCtx=null;
+
+function go(n){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  page=n; window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(){go(Math.min(8,page+1));}
+
+document.querySelectorAll('.balloon').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('popped')) return;
+    b.classList.add('popped'); popped++;
+    document.getElementById('balloonMsg').textContent=b.dataset.msg;
+    if(popped===3) document.getElementById('balloonNext').style.display='inline-block';
+    sparkle();
+  });
+});
+document.querySelectorAll('.gift').forEach(g=>{
+  g.addEventListener('click',()=>{
+    if(g.dataset.used)return;g.dataset.used='1';g.style.opacity='.55';gifts++;
+    document.getElementById('giftMsg').textContent=g.dataset.text;
+    if(gifts===3) document.getElementById('giftNext').style.display='inline-block';
+    sparkle();
+  });
+});
+document.getElementById('candleBtn').onclick=()=>{
+  document.querySelectorAll('.flame').forEach(f=>f.classList.add('out'));
+  document.getElementById('candleBtn').textContent='Wish made. ✨';
+  document.getElementById('cakeNext').style.display='inline-block';
+  confetti();
+};
+
+document.getElementById('photoInput').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  const img=document.getElementById('photo');img.src=url;img.style.display='block';
+  document.getElementById('photoPlaceholder').style.display='none';
+});
+
+function sparkle(){
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');s.textContent=['✦','♡','✿','·'][Math.floor(Math.random()*4)];
+    s.style.position='fixed';s.style.left=(30+Math.random()*40)+'%';s.style.top=(35+Math.random()*25)+'%';
+    s.style.color='#ff6f9c';s.style.fontSize=(12+Math.random()*18)+'px';s.style.zIndex=30;
+    document.body.appendChild(s);
+    s.animate([{transform:'translateY(0) scale(.5)',opacity:0},{transform:'translateY(-80px) scale(1)',opacity:1},{transform:'translateY(-130px)',opacity:0}],{duration:1000});
+    setTimeout(()=>s.remove(),1050);
+  }
+}
+function confetti(){
+  const box=document.getElementById('confetti');
+  for(let i=0;i<70;i++){
+    const c=document.createElement('i');c.className='conf';
+    c.style.left=Math.random()*100+'%';c.style.background=['#ff8fb3','#ffd166','#a7c7ff','#c7a4ff','#8fe0c2'][Math.floor(Math.random()*5)];
+    c.style.animationDelay=(Math.random()*.7)+'s';c.style.transform='rotate('+Math.random()*180+'deg)';
+    box.appendChild(c);setTimeout(()=>c.remove(),3600);
+  }
+}
+
+/* tiny original birthday melody */
+function playMelody(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const notes=[523.25,659.25,783.99,659.25,698.46,783.99,880,783.99,659.25,523.25,587.33,659.25,523.25];
+  let t=audioCtx.currentTime+.05;
+  notes.forEach((freq,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.38);
+    o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.4);t+=.34;
+  });
+  document.getElementById('musicText').textContent='Playing a tiny original birthday melody… ♡';
+}
+document.getElementById('playMusic').onclick=playMelody;
+document.getElementById('music1').onclick=playMelody;
+</script>
+</body>
+</html>
